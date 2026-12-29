@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPARKX | Smart Classroom IoT</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #080d1b;
+    color: #f5f7ff;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    top: -180px;
+    right: -100px;
+    background: #234dff;
+    filter: blur(180px);
+    opacity: .16;
+    z-index: -1;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #0b1222ed;
+    border-bottom: 1px solid #ffffff15;
+    backdrop-filter: blur(15px);
+    gap: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.logo {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#547cff,#24d9ed);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.brand h2 { letter-spacing: 2px; }
+.brand h2 span, footer span { color: #24d9ed; }
+
+.brand small {
+    font-size: 8px;
+    color: #9ba8c2;
+    letter-spacing: 1px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 12px;
+    color: #9ba8c2;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.live-dot, .status-indicator {
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+    border-radius: 50%;
+    background: #f5b942;
+}
+
+.connect-btn, .connect-large, .hero-btn {
+    background: linear-gradient(110deg,#547cff,#24bfe9);
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.connect-btn:hover, .connect-large:hover, .hero-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #547cff55;
+}
+
+.container {
+    width: 86%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.hero {
+    min-height: 490px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 65px 0;
+}
+
+.tag {
+    color: #24d9ed;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(30px,4.5vw,55px);
+    line-height: 1.17;
+    margin: 20px 0;
+    font-weight: 800;
+}
+
+.hero h1 span,
+.bluetooth-content h2 span,
+.project-details h2 span,
+.team-section h2 span {
+    background: linear-gradient(100deg,#547cff,#24d9ed);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p, .section-heading p {
+    color: #9ba8c2;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.hero-info {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 27px 0;
+    font-size: 11px;
+    color: #b9c8e6;
+}
+
+.hero-visual {
+    height: 330px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.school-icon {
+    font-size: 110px;
+    z-index: 2;
+    filter: drop-shadow(0 0 35px #547cff88);
+}
+
+.circle {
+    position: absolute;
+    border: 1px solid #547cff55;
+    border-radius: 50%;
+    animation: rotate 15s linear infinite;
+}
+
+.circle-one { width: 290px; height: 290px; }
+.circle-two {
+    width: 230px;
+    height: 230px;
+    border-style: dashed;
+    animation-direction: reverse;
+}
+
+.floating-icon {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: #17243f;
+    border: 1px solid #547cff55;
+    border-radius: 15px;
+    font-size: 23px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.icon-one { top: 30px; right: 15px; }
+.icon-two { bottom: 40px; left: 5px; animation-delay: .5s; }
+.icon-three { bottom: 25px; right: 15px; animation-delay: 1s; }
+
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes float { 50% { transform: translateY(-12px); } }
+
+.section-heading { margin: 45px 0 25px; }
+
+.section-heading h2, .team-section h2 {
+    font-size: 29px;
+    margin: 10px 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 17px;
+}
+
+.feature-card, .working-card, .bluetooth-card,
+.details-box, .team-card {
+    background: linear-gradient(145deg,#131e35,#0d1528);
+    border: 1px solid #ffffff13;
+    border-radius: 18px;
+}
+
+.feature-card {
+    padding: 25px 20px;
+    transition: .3s;
+}
+
+.feature-card:hover, .working-card:hover {
+    transform: translateY(-6px);
+    border-color: #547cff88;
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.blue { background: #547cff25; }
+.yellow { background: #f5c54225; }
+.cyan { background: #24d9ed25; }
+.purple { background: #a879ff25; }
+
+.feature-card h3, .working-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.feature-card p, .working-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #9ba8c2;
+}
+
+.bluetooth-section { margin: 85px 0; }
+
+.bluetooth-card {
+    display: grid;
+    grid-template-columns: .8fr 1.4fr;
+    align-items: center;
+    padding: 55px;
+    gap: 35px;
+    background:
+      radial-gradient(circle at 20% 50%,#3156bd33,transparent 50%),
+      linear-gradient(145deg,#151f3b,#101729);
+    overflow: hidden;
+}
+
+.bluetooth-art {
+    min-height: 230px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.bluetooth-circle {
+    width: 145px;
+    height: 145px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#547cff,#24d9ed);
+    box-shadow: 0 0 65px #547cff66;
+    z-index: 2;
+}
+
+.bluetooth-circle span {
+    font-size: 85px;
+    font-weight: 700;
+}
+
+.signal {
+    position: absolute;
+    border: 1px solid #24d9ed55;
+    border-radius: 50%;
+    animation: pulse 3s infinite;
+}
+
+.signal-one { width: 190px; height: 190px; }
+.signal-two { width: 240px; height: 240px; animation-delay: 1s; }
+
+@keyframes pulse {
+    0% { transform: scale(.8); opacity: .8; }
+    100% { transform: scale(1.25); opacity: 0; }
+}
+
+.bluetooth-content h2 {
+    font-size: 32px;
+    margin: 14px 0;
+}
+
+.bluetooth-content p {
+    color: #9ba8c2;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 23px 0;
+    font-size: 12px;
+    color: #b8c5df;
+}
+
+.bluetooth-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.disconnect-btn {
+    background: #293750;
+    color: white;
+    padding: 13px 18px;
+    border: 1px solid #ffffff20;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.bluetooth-note {
+    display: block;
+    color: #8998b4;
+    margin-top: 18px;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.connected .status-indicator,
+.connected .live-dot {
+    background: #31d58a;
+    box-shadow: 0 0 12px #31d58a;
+}
+
+.working-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 17px;
+}
+
+.working-card {
+    padding: 24px;
+    position: relative;
+    transition: .3s;
+}
+
+.working-card > span {
+    position: absolute;
+    right: 20px;
+    top: 18px;
+    color: #547cff;
+    font-weight: 800;
+}
+
+.work-icon {
+    font-size: 30px;
+    margin: 18px 0;
+}
+
+.project-details {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+    margin: 95px 0;
+    align-items: center;
+}
+
+.project-details h2 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.project-details p {
+    color: #9ba8c2;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.details-box { padding: 30px; }
+.details-box h3 { margin-bottom: 20px; }
+.details-box ul { list-style: none; }
+
+.details-box li {
+    padding: 10px 0;
+    color: #c5d0e5;
+    font-size: 13px;
+    border-bottom: 1px solid #ffffff10;
+}
+
+.details-box li::before {
+    content: "✦ ";
+    color: #24d9ed;
+    margin-right: 8px;
+}
+
+.team-section {
+    text-align: center;
+    margin: 80px 0;
+}
+
+.team-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    max-width: 620px;
+    margin: 30px auto;
+    padding: 30px;
+    text-align: left;
+}
+
+.team-symbol {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#547cff,#24d9ed);
+    border-radius: 18px;
+    font-size: 35px;
+}
+
+.team-card p {
+    font-size: 12px;
+    color: #9ba8c2;
+    margin-top: 8px;
+}
+
+.team-label {
+    display: inline-block;
+    margin-top: 15px;
+    color: #24d9ed;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    background: #0c1426;
+    border-top: 1px solid #ffffff15;
+}
+
+footer p {
+    margin: 10px 0;
+    color: #9ba8c2;
+    font-size: 13px;
+}
+
+footer small {
+    color: #6e7b96;
+    font-size: 10px;
+}
+
+[hidden] { display: none !important; }
+
+@media(max-width:950px) {
+    .features-grid, .working-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+    .bluetooth-card { padding: 35px; }
+}
+
+@media(max-width:650px) {
+    .navbar {
+        padding: 15px 5%;
+        align-items: flex-start;
+    }
+    .nav-right { max-width: 190px; }
+    .container { width: 90%; }
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 55px 0 20px;
+    }
+    .hero-visual { height: 260px; }
+    .features-grid, .working-grid,
+    .project-details, .bluetooth-card {
+        grid-template-columns: 1fr;
+    }
+    .bluetooth-card { padding: 25px; }
+    .bluetooth-art { min-height: 220px; }
+    .team-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    .brand small { font-size: 6px; }
+    .connect-btn { padding: 10px; font-size: 10px; }
+    .hero-info { gap: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="logo">S</div>
+        <div>
+            <h2>SPARK<span>X</span></h2>
+            <small>INNOVATION THROUGH TECHNOLOGY</small>
+        </div>
+    </div>
+
+    <div class="nav-right">
+        <span class="live-dot"></span>
+        <span id="connectionStatus">Bluetooth Available</span>
+        <button class="connect-btn" id="connectBtn" onclick="connectBluetooth()">
+            ᛒ Connect HC-05
+        </button>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">INNOVATIVE IoT SOLUTION</span>
+        <h1>SMART <span>CLASSROOM</span><br>OCCUPANCY & POWER OPTIMIZATION</h1>
+        <p>Intelligent automation. Efficient energy. Smarter learning spaces.</p>
+
+        <div class="hero-info">
+            <span>⚡ Smart Automation</span>
+            <span>◈ Bluetooth Connectivity</span>
+            <span>♻ Energy Optimization</span>
+        </div>
+
+        <button class="hero-btn"
+            onclick="document.getElementById('project').scrollIntoView({behavior:'smooth'})">
+            Explore Our Project →
+        </button>
+    </div>
+
+    <div class="hero-visual">
+        <div class="circle circle-one"></div>
+        <div class="circle circle-two"></div>
+        <div class="school-icon">🏫</div>
+        <div class="floating-icon icon-one">⚡</div>
+        <div class="floating-icon icon-two">📡</div>
+        <div class="floating-icon icon-three">💡</div>
+    </div>
+</section>
+
+<section class="section-heading">
+    <span class="tag">OUR TECHNOLOGY</span>
+    <h2>Smart Features</h2>
+    <p>Designed to make classrooms intelligent and energy efficient.</p>
+</section>
+
+<section class="features-grid">
+    <div class="feature-card">
+        <div class="feature-icon blue">👥</div>
+        <h3>Smart Occupancy</h3>
+        <p>IR sensors detect classroom entry and exit to monitor occupancy.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon yellow">💡</div>
+        <h3>Automatic Lighting</h3>
+        <p>Smart lighting control based on classroom occupancy and ambient light.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon cyan">🌀</div>
+        <h3>Power Optimization</h3>
+        <p>Automated electrical device control to reduce unnecessary energy use.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon purple">📡</div>
+        <h3>Wireless Connectivity</h3>
+        <p>HC-05 Bluetooth module provides wireless communication support.</p>
+    </div>
+</section>
+
+<section class="bluetooth-section" id="bluetooth">
+    <div class="bluetooth-card">
+
+        <div class="bluetooth-art">
+            <div class="bluetooth-circle"><span>ᛒ</span></div>
+            <div class="signal signal-one"></div>
+            <div class="signal signal-two"></div>
+        </div>
+
+        <div class="bluetooth-content">
+            <span class="tag">WIRELESS TECHNOLOGY</span>
+            <h2>Bluetooth <span>Connectivity</span></h2>
+
+            <p>
+                Connect our Smart Classroom system wirelessly
+                using the HC-05 Bluetooth module.
+                Experience convenient device communication.
+            </p>
+
+            <div class="connection-status">
+                <span class="status-indicator" id="statusIndicator"></span>
+                <span id="bluetoothMessage">Ready to connect your HC-05 device</span>
+            </div>
+
+            <div class="bluetooth-actions">
+                <button class="connect-large" id="bluetoothButton"
+                    onclick="connectBluetooth()">ᛒ Connect Bluetooth</button>
+
+                <button class="disconnect-btn" id="disconnectButton"
+                    onclick="disconnectBluetooth()" hidden>Disconnect</button>
+            </div>
+
+            <small class="bluetooth-note">
+                Requires a Bluetooth-paired HC-05 serial port and a supported browser.
+            </small>
+        </div>
+    </div>
+</section>
+
+<section class="section-heading" id="project">
+    <span class="tag">PROJECT OVERVIEW</span>
+    <h2>How It Works</h2>
+    <p>A connected system designed for smarter classroom management.</p>
+</section>
+
+<section class="working-grid">
+    <div class="working-card">
+        <span>01</span>
+        <div class="work-icon">📡</div>
+        <h3>Sensor Detection</h3>
+        <p>IR sensors identify entry and exit events. LDR detects surrounding light conditions.</p>
+    </div>
+
+    <div class="working-card">
+        <span>02</span>
+        <div class="work-icon">⚙️</div>
+        <h3>Smart Processing</h3>
+        <p>Arduino Nano processes sensor information and manages classroom automation.</p>
+    </div>
+
+    <div class="working-card">
+        <span>03</span>
+        <div class="work-icon">🔌</div>
+        <h3>Power Management</h3>
+        <p>Relay-based control supports automatic operation of classroom electrical devices.</p>
+    </div>
+
+    <div class="working-card">
+        <span>04</span>
+        <div class="work-icon">📱</div>
+        <h3>Wireless Communication</h3>
+        <p>HC-05 enables Bluetooth serial communication with compatible devices.</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div>
+        <span class="tag">OUR MISSION</span>
+        <h2>Building a <span>Smarter Classroom</span></h2>
+        <p>
+            Our project aims to improve classroom energy efficiency
+            through IoT-based occupancy detection and intelligent
+            electrical control. By combining sensors, embedded
+            systems and wireless communication, we work towards
+            a more sustainable learning environment.
+        </p>
+    </div>
+
+    <div class="details-box">
+        <h3>Hardware Components</h3>
+        <ul>
+            <li>Arduino Nano</li>
+            <li>IR Sensors</li>
+            <li>LDR Sensor</li>
+            <li>OLED Display</li>
+            <li>HC-05 Bluetooth Module</li>
+            <li>Relay Module</li>
+            <li>DC Fan and LED</li>
+        </ul>
+    </div>
+</section>
+
+<section class="team-section">
+    <span class="tag">MEET THE TEAM</span>
+    <h2>Driven by <span>Innovation.</span></h2>
+
+    <div class="team-card">
+        <div class="team-symbol">✦</div>
+        <div>
+            <h3>TEAM SPARKX</h3>
+            <p>KPR Institute of Engineering and Technology</p>
+            <p>First Year Students</p>
+            <span class="team-label">ENGINEERING INNOVATORS</span>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <h2>SPARK<span>X</span></h2>
+    <p>Smart Ideas. Smarter Solutions.</p>
+    <small>© 2026 Team SPARKX | Smart Classroom Project</small>
+</footer>
+
+<script>
+let bluetoothPort = null;
+let connected = false;
+
+const connectBtn = document.getElementById("connectBtn");
+const bluetoothButton = document.getElementById("bluetoothButton");
+const disconnectButton = document.getElementById("disconnectButton");
+
+function updateStatus(isConnected, message) {
+    connected = isConnected;
+
+    document.getElementById("connectionStatus").textContent =
+        isConnected ? "HC-05 Connected" : "Bluetooth Available";
+
+    document.getElementById("bluetoothMessage").textContent = message;
+
+    document.getElementById("statusIndicator").style.background =
+        isConnected ? "#31d58a" : "#f5b942";
+
+    document.querySelector(".connection-status").classList.toggle(
+        "connected", isConnected
+    );
+
+    connectBtn.textContent =
+        isConnected ? "✓ Connected" : "ᛒ Connect HC-05";
+
+    bluetoothButton.textContent =
+        isConnected ? "✓ Bluetooth Connected" : "ᛒ Connect Bluetooth";
+
+    bluetoothButton.disabled = isConnected;
+    disconnectButton.hidden = !isConnected;
+}
+
+async function connectBluetooth() {
+    if (!("serial" in navigator)) {
+        alert("Web Serial is not supported. Please use Google Chrome or Microsoft Edge on a computer.");
+        return;
+    }
+
+    if (!window.isSecureContext) {
+        alert("Please open this website using HTTPS or localhost.");
+        return;
+    }
+
+    try {
+        bluetoothPort = await navigator.serial.requestPort();
+
+        await bluetoothPort.open({ baudRate: 9600 });
+
+        updateStatus(true, "HC-05 serial connection established!");
+
+        console.log("HC-05 connected successfully");
+
+    } catch (error) {
+        console.error("Bluetooth connection error:", error);
+
+        bluetoothPort = null;
+
+        if (error.name === "NotFoundError") {
+            updateStatus(false, "No device selected.");
+        } else {
+            updateStatus(false, "Connection failed. Check your HC-05 and COM port.");
+            alert("Connection failed: " + error.message);
+        }
+    }
+}
+
+async function disconnectBluetooth() {
+    if (!bluetoothPort) return;
+
+    try {
+        await bluetoothPort.close();
+        bluetoothPort = null;
+
+        updateStatus(false, "HC-05 disconnected successfully.");
+
+    } catch (error) {
+        console.error(error);
+        alert("Unable to disconnect: " + error.message);
+    }
+}
+
+if (!("serial" in navigator)) {
+    document.getElementById("bluetoothMessage").textContent =
+        "Bluetooth serial access requires Chrome or Edge on desktop.";
+}
+
+updateStatus(false, "Ready to connect your HC-05 device.");
+</script>
+
+</body>
+</html>
