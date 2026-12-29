@@ -1,0 +1,96 @@
+SMART CLASSROOM OCCUPANCY & POWER OPTIMIZATION
+
+Complete Circuit Wiring Connections
+
+1. Power Supply & Common Ground
+
+- Arduino Nano → USB Cable (Laptop / Power Bank).
+- Nano 5V → Breadboard +5V Rail.
+- Nano GND → Breadboard GND Rail.
+- All 5V-powered modules must share a common GND.
+
+2. Sensors, OLED Display, Push Button & Buzzer
+
+IR Sensor 1 – Entry
+
+- VCC → +5V
+- GND → GND
+- OUT → Arduino D2
+
+IR Sensor 2 – Exit
+
+- VCC → +5V
+- GND → GND
+- OUT → Arduino D3
+
+LDR Sensor
+
+- VCC → +5V
+- GND → GND
+- AO → Arduino A0
+
+0.96-inch I2C OLED Display (Address: 0x3C)
+
+- VCC → +5V
+- GND → GND
+- SDA → Arduino A4
+- SCL → Arduino A5
+
+Push Button
+
+- One Pin → Arduino D8
+- Other Pin → GND
+
+Active Buzzer
+
+- Positive (+) → Arduino D9
+- Negative (-) → GND
+
+3. Relay Module & Electrical Loads
+
+Two-Channel Relay Module
+
+- VCC → +5V
+- GND → GND
+- IN1 → Arduino D6 (Light Control)
+- IN2 → Arduino D7 (Fan Control)
+
+Channel 1 – Light (White LED)
+
+- +5V → COM1
+- NO1 → 220Ω Resistor
+- Resistor → White LED Positive (+)
+- White LED Negative (-) → GND
+
+Channel 2 – DC Fan (3.7V)
+
+- 3.7V Battery Positive (+) → COM2
+- NO2 → DC Motor Positive (+)
+- DC Motor Negative (-) → Battery Negative (-)
+
+Important: Use the 3.7V battery to power the fan, not the Arduino Nano. Keep the motor power circuit separate from the Nano's 5V supply. Follow the relay module's terminal labels.
+
+4. Working Principle
+
+1. IR Sensor 1 and IR Sensor 2 detect entry and exit movements.
+2. Arduino Nano calculates the classroom occupancy count.
+3. OLED displays the real-time classroom status.
+4. LDR monitors the surrounding light intensity.
+5. Relay Module automatically controls the light and fan.
+6. Buzzer provides alerts when required.
+7. Push Button is used for manual control/reset as programmed.
+
+5. Arduino Pin Configuration
+
+Component| Arduino Pin
+Entry IR Sensor| D2
+Exit IR Sensor| D3
+LDR Sensor| A0
+OLED SDA| A4
+OLED SCL| A5
+Relay – Light| D6
+Relay – Fan| D7
+Push Button| D8
+Buzzer| D9
+
+Project Goal: To develop a smart classroom system that reduces electricity wastage through automatic occupancy detection and appliance control.
